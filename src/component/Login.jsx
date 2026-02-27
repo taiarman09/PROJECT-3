@@ -1,13 +1,13 @@
 import React, { useState, useEffect } from "react";
 import { FcGoogle } from "react-icons/fc";
 import { FaApple } from "react-icons/fa";
-import { auth, provider } from '../firebase';  // firebase config se import
+import { auth, provider } from '../firebase';  
 import { signInWithPopup, signOut, onAuthStateChanged } from "firebase/auth";
 
 function Login() {
   const [user, setUser] = useState(null);
 
-  // Login state track karna
+
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
       setUser(currentUser);
@@ -16,23 +16,23 @@ function Login() {
     return () => unsubscribe();
   }, []);
 
-  // Google sign in
+
+
   const handleGoogleLogin = async () => {
     try {
       await signInWithPopup(auth, provider);
       alert("Google Login Successful ✅");
-      // user state onAuthStateChanged se update ho jayega
+
     } catch (error) {
       alert("Login Failed: " + error.message);
     }
   };
 
-  // Logout handler
+
   const handleLogout = async () => {
     try {
       await signOut(auth);
-      alert("Logout Successful ✅");
-      // user state clear ho jayega onAuthStateChanged se
+      alert("Logout Successful ");
     } catch (error) {
       alert(error.message);
     }
@@ -42,7 +42,8 @@ function Login() {
     <div className="h-[84vh] flex justify-center items-center ">
       <div className="bg-white rounded-xl shadow-xl p-10 w-[400px]">
 
-        {/* Agar user logged in hai to welcome box */}
+
+
         {user ? (
           <div className="text-center">
             <h2 className="text-2xl font-semibold mb-6">
@@ -66,7 +67,9 @@ function Login() {
           </div>
         ) : (
           <>
-            {/* Login form */}
+
+
+
             <h2 className="text-2xl font-semibold text-center mb-8">Welcome back</h2>
 
             <form className="flex flex-col gap-5">

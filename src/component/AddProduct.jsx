@@ -10,7 +10,8 @@ function AddProduct() {
     const { id } = useParams()
     const navigate = useNavigate()
 
-    // 🔥 If edit mode → fetch single product
+
+
     useEffect(() => {
         if (id) {
             fetch(`http://localhost:3000/product/${id}`)
@@ -32,7 +33,7 @@ function AddProduct() {
             img
         }
 
-        // 🔥 If id exists → UPDATE
+
         if (id) {
             fetch(`http://localhost:3000/product/${id}`, {
                 method: "PUT",
@@ -48,7 +49,6 @@ function AddProduct() {
                 })
         }
         else {
-            // 🔥 CREATE
             fetch("http://localhost:3000/product", {
                 method: "POST",
                 headers: {
@@ -58,7 +58,7 @@ function AddProduct() {
             })
                 .then(res => res.json())
                 .then(() => {
-                    alert("Product Added Successfully ✅")
+                    alert("Product Added Successfully ")
                     navigate("/")
                 })
         }

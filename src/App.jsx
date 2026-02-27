@@ -10,10 +10,12 @@ import { auth, provider } from './firebase'
 import { onAuthStateChanged } from "firebase/auth";
 
 function App() {
-  // ✅ Global user state
+  
+  
   const [user, setUser] = useState(null);
 
-  // ✅ Track login status
+ 
+
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
       setUser(currentUser);
@@ -25,7 +27,8 @@ function App() {
   return (
     <>
       <div className='bg-gradient-to-br from-gray-100 via-white to-gray-200'>
-        {/* ✅ Pass user to Nav */}
+        
+
         <Nav user={user} setUser={setUser} />
 
         <Routes>

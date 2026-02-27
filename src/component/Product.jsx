@@ -38,7 +38,7 @@ function Product() {
 
             <div className='flex justify-center items-center gap-10 flex-wrap'>
                 {product.map((el) => (
-                    <div key={el.id} className='w-[250px] h-[370px] bg-white rounded-2xl shadow-md border border-gray-200 overflow-hidden'>
+                    <div key={el.id} className='w-[250px] h-[400px] bg-white rounded-2xl shadow-md border border-gray-200 overflow-hidden'>
                         <div className='h-[60%] w-full overflow-hidden'>
                             <img className='h-full w-full object-fill' src={el.img} alt="" />
                         </div>
@@ -64,10 +64,10 @@ function Product() {
                 ))}
             </div>
 
-            {/* Pagination */}
+
             <div className='flex items-center gap-6 bg-white px-8 py-4 rounded-2xl shadow-lg border border-gray-200 hover:shadow-xl transition-all duration-300'>
 
-                {/* Prev Button */}
+
                 <div>
                     <button
                         onClick={() => setpage(page - 1)}
@@ -77,7 +77,7 @@ function Product() {
                     </button>
                 </div>
 
-                {/* Page Numbers */}
+
                 <div className='flex gap-3'>
 
                     <button
@@ -101,7 +101,7 @@ function Product() {
 
                 </div>
 
-                {/* Next Button */}
+
                 <div>
                     <button
                         onClick={() => setpage(page + 1)}

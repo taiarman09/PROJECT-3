@@ -1,5 +1,60 @@
 {
   "user": [],
   "food": [],
-  "product": []
+  "product": [
+    {
+      "id": 1,
+      "title": "Levi's Men's Slim Fit Denim Jeans",
+      "brand": "Levi's",
+      "category": "men",
+      "price": 3499,
+      "description": "Premium slim fit stretchable denim jeans designed for modern men with all-day comfort and durability.",
+      "img": "https://rukminim2.flixcart.com/image/612/612/xif0q/jean/l/u/0/-original-imah3fqk2spvbvhj.jpeg?q=70"
+    },
+    {
+      "id": 2,
+      "title": "Nike Men's Dri-FIT Sports T-Shirt",
+      "brand": "Nike",
+      "category": "men",
+      "price": 1999,
+      "description": "Breathable and sweat-wicking Dri-FIT t-shirt perfect for gym, running, and daily active wear.",
+      "img": "https://rukminim2.flixcart.com/image/612/612/kzllrbk0/t-shirt/6/j/y/m-dh0858-010-nike-original-imagbks2gphdfayk.jpeg?q=70"
+    },
+    {
+      "id": 3,
+      "title": "Zara Women's Floral Summer Dress",
+      "brand": "Zara",
+      "category": "women",
+      "price": 3999,
+      "description": "Elegant floral printed summer dress made from lightweight fabric, ideal for outings and parties.",
+      "img": "https://rukminim2.flixcart.com/image/612/612/xif0q/dress/y/t/p/l-1-apala-creations-original-imahg6h9jnjg6g3u.jpeg?q=70"
+    },
+    {
+      "id": 4,
+      "title": "H&M Women's Casual Cotton Top",
+      "brand": "H&M",
+      "category": "women",
+      "price": 1499,
+      "description": "Soft cotton casual top with comfortable fit and trendy design for everyday wear.",
+      "img": "https://rukminim2.flixcart.com/image/612/612/xif0q/top/5/m/j/xl-1-top-brown-xl-sakshi-entertprises-original-imahjt3hkgqhuvzz.jpeg?q=70"
+    },
+    {
+      "id": 5,
+      "title": "US Polo Kids Printed T-Shirt",
+      "brand": "US Polo",
+      "category": "kids",
+      "price": 999,
+      "description": "Comfortable and stylish printed t-shirt for kids made with soft breathable cotton fabric.",
+      "img": "https://rukminim2.flixcart.com/image/612/612/kr58yvk0/kids-t-shirt/k/t/1/6-7-years-ukts7069-us-polo-association-original-imag5yydvxqrssya.jpeg?q=70"
+    },
+    {
+      "id": 6,
+      "title": "Adidas Men's Regular Fit Hoodie",
+      "brand": "Adidas",
+      "category": "men",
+      "price": 4599,
+      "description": "Comfortable cotton blend hoodie with adjustable hood and front kangaroo pocket for casual and winter wear.",
+      "img": "https://rukminim2.flixcart.com/image/612/612/xif0q/sweatshirt/x/p/r/-original-imahfwruudxkqtpc.jpeg?q=70"
+    }
+  ]
 }

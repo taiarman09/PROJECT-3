@@ -6,7 +6,7 @@ import { signOut } from "firebase/auth"
 function Nav({ user, setUser }) {
     const navigate = useNavigate()
 
-    // ✅ Logout from Nav
+
     const handleLogout = async () => {
         try {
             await signOut(auth)
@@ -45,11 +45,10 @@ function Nav({ user, setUser }) {
                         <span className='absolute left-0 -bottom-1 w-0 h-[3px] bg-gradient-to-r from-black to-gray-500 transition-all duration-300 group-hover:w-full rounded-full'></span>
                     </li>
 
-                    {/* ✅ Login / Logout Button */}
+
+
                     {user ? (
-                        <li
-                            // onClick={handleLogout}
-                            className='relative cursor-pointer px-3 py-1 rounded-full bg-red-500 text-white transition-all duration-300 hover:bg-red-600 hover:scale-105 hover:shadow-lg active:scale-95'>
+                        <li className='relative cursor-pointer px-3 py-1 rounded-full bg-red-500 text-white transition-all duration-300 hover:bg-red-600 hover:scale-105 hover:shadow-lg active:scale-95'>
                             <Link to="/Login">
                                 Log out
                             </Link>
