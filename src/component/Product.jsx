@@ -1,16 +1,32 @@
 import React, { useEffect, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 
 function Product() {
 
-    const [value, setvalue] = useState([])
     const [page, setpage] = useState(1)
     const [product, setproduct] = useState([])
+    const [totalPages, setTotalPages] = useState(1)
+    const navigate = useNavigate()
 
     function showData() {
         fetch(`http://localhost:3000/product?_page=${page}&_limit=4`)
-            .then((res) => res.json())
+            .then((res) => {
+                const total = res.headers.get("x-total-count")
+                setTotalPages(Math.ceil(total / 4))
+                return res.json()
+            })
             .then((data) => setproduct(data))
             .catch((err) => console.log(err))
+    }
+
+    function handleDelete(id) {
+        fetch(`http://localhost:3000/product/${id}`, {
+            method: "DELETE"
+        })
+            .then(() => {
+                alert("Product Deleted ✅")
+                showData()
+            })
     }
 
     useEffect(() => {
@@ -18,54 +34,35 @@ function Product() {
     }, [page])
 
     return (
-        <div className='min-h-[84vh] w-full flex flex-col justify-center items-center gap-16  pt-10 pb-10'>
+        <div className='min-h-[84vh] w-full flex flex-col justify-center items-center gap-16 pt-10 pb-10'>
 
-            {/* Product Cards */}
             <div className='flex justify-center items-center gap-10 flex-wrap'>
+                {product.map((el) => (
+                    <div key={el.id} className='w-[250px] h-[370px] bg-white rounded-2xl shadow-md border border-gray-200 overflow-hidden'>
+                        <div className='h-[60%] w-full overflow-hidden'>
+                            <img className='h-full w-full object-fill' src={el.img} alt="" />
+                        </div>
 
-                {
-                    product.map((el) => {
-                        return (
+                        <div className='p-4 flex flex-col gap-2'>
+                            <h1 className='font-bold text-lg text-gray-700'>{el.title}</h1>
+                            <p className='text-gray-500 text-sm'>₹{el.price}</p>
 
-                            <div className='w-[250px] h-[370px] bg-white rounded-2xl shadow-md border border-gray-200 overflow-hidden transition-all duration-500 hover:shadow-2xl hover:-translate-y-4 hover:scale-105 cursor-pointer group relative'>
-
-                                {/* Glow Effect */}
-                                <div className='absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500'></div>
-
-                                {/* Image */}
-                                <div className='h-[60%] w-full overflow-hidden'>
-                                    <img
-                                        className='h-full w-full object-fill transition-all duration-700 group-hover:scale-110 group-hover:rotate-1'
-                                        src={el.img}
-                                        alt=""
-                                    />
-                                </div>
-
-                                {/* Content */}
-                                <div className='p-4 flex flex-col gap-2'>
-
-                                    <h1 className='font-bold text-lg text-gray-700 group-hover:text-black transition-all duration-300'>
-                                        {el.title || "Product"}
-                                    </h1>
-
-                                    <p className='text-gray-500 text-sm group-hover:text-gray-700 transition-all duration-300'>
-                                        ₹{el.price || "999"}
-                                    </p>
-
-                                    <button className='mt-2 bg-gradient-to-r from-black to-gray-700 text-white py-1 rounded-lg opacity-0 group-hover:opacity-100 transition-all duration-500 hover:scale-105 active:scale-95 shadow-md hover:shadow-lg'>
-                                        View Details
-                                    </button>
-
-                                </div>
-
+                            <div className='flex gap-2 mt-2'>
+                                <button
+                                    onClick={() => navigate(`/edit/${el.id}`)}
+                                    className='bg-blue-500 text-white px-3 py-1 rounded'>
+                                    Update
+                                </button>
+                                <button
+                                    onClick={() => handleDelete(el.id)}
+                                    className='bg-red-500 text-white px-3 py-1 rounded'>
+                                    Delete
+                                </button>
                             </div>
-
-                        )
-                    })
-                }
-
+                        </div>
+                    </div>
+                ))}
             </div>
-
 
             {/* Pagination */}
             <div className='flex items-center gap-6 bg-white px-8 py-4 rounded-2xl shadow-lg border border-gray-200 hover:shadow-xl transition-all duration-300'>
@@ -94,6 +91,7 @@ function Product() {
                         className='border border-gray-300 w-[45px] h-[45px] rounded-xl font-semibold bg-white hover:bg-black hover:text-white shadow hover:shadow-lg hover:scale-110 transition-all duration-300'>
                         {page + 1}
                     </button>
+                    
 
                     <button
                         onClick={() => setpage(page + 2)}
